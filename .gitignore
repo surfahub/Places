@@ -1,0 +1,17 @@
+.DS_Store
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcresult
+*.xcarchive
+*.ipa
+*.mobileprovision
+*.p12
+*.pem
+.env
+*.store
+*.store-shm
+*.store-wal
+
+.build-*.log

@@ -1,0 +1,646 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = 1;
+	"classes" = {
+	};
+	"objectVersion" = 56;
+	"objects" = {
+		"CF9A25E60DC018EB5B378885" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Places/Core/MapKitPlaceSearch.swift";
+			"sourceTree" = "<group>";
+		};
+		"E30826A8F313CA1DCC9B09F0" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Places/Core/Place.swift";
+			"sourceTree" = "<group>";
+		};
+		"2B4F6F510E89D9212857A279" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Places/Core/SavedPlace.swift";
+			"sourceTree" = "<group>";
+		};
+		"6FDFF55823D79B77BDA70697" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Places/Core/SearchStore.swift";
+			"sourceTree" = "<group>";
+		};
+		"C45A8CCD1FD557FB858236A6" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Places/PlacesApp.swift";
+			"sourceTree" = "<group>";
+		};
+		"DC4F914254B8088668C64BC7" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Places/UI/FieldGuide.swift";
+			"sourceTree" = "<group>";
+		};
+		"5AA15A6A25CAB82FBB222B6A" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Places/UI/PlaceDetail.swift";
+			"sourceTree" = "<group>";
+		};
+		"8DD35E8C3054040534E8CA15" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Places/UI/PlacesRoot.swift";
+			"sourceTree" = "<group>";
+		};
+		"E94C1B285F8F7BEB1114D36D" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Places/UI/SavedScreen.swift";
+			"sourceTree" = "<group>";
+		};
+		"89BB8EC2EDBCC60AAF8C3F2F" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder.assetcatalog";
+			"path" = "Places/Resources/Assets.xcassets";
+			"sourceTree" = "<group>";
+		};
+		"FFAE075E4C7F517FFCB58CF2" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.xml";
+			"path" = "Places/Resources/PrivacyInfo.xcprivacy";
+			"sourceTree" = "<group>";
+		};
+		"27B81C4D22DA516CD82A46E4" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Tests/Unit/SavedPlacesTests.swift";
+			"sourceTree" = "<group>";
+		};
+		"874959C26D93E98444B55458" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Tests/Unit/SearchStoreTests.swift";
+			"sourceTree" = "<group>";
+		};
+		"7C96FF9E33A5176F3D14ECEB" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Tests/UI/PlacesUITests.swift";
+			"sourceTree" = "<group>";
+		};
+		"61716176D8297F884A169475" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"path" = "Places.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+			"includeInIndex" = 0;
+		};
+		"DDB39B06D5D9B19591AD262D" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "CF9A25E60DC018EB5B378885";
+		};
+		"82B0CDDCC1825471DF72A3E6" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "E30826A8F313CA1DCC9B09F0";
+		};
+		"077FE0652F868918BB5E6465" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "2B4F6F510E89D9212857A279";
+		};
+		"6C7646D24DB2EE3399996F4A" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "6FDFF55823D79B77BDA70697";
+		};
+		"0FD402E5B3ED7BF134407179" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "C45A8CCD1FD557FB858236A6";
+		};
+		"D210AADFC352C9525B1EE93C" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "DC4F914254B8088668C64BC7";
+		};
+		"A96B360062DB18AE03CAF015" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "5AA15A6A25CAB82FBB222B6A";
+		};
+		"04894189C708A4878A74ACA4" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "8DD35E8C3054040534E8CA15";
+		};
+		"B9557EBC9DBB4B031A2B9114" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "E94C1B285F8F7BEB1114D36D";
+		};
+		"0104DCA3CE41604D03250697" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"DDB39B06D5D9B19591AD262D",
+				"82B0CDDCC1825471DF72A3E6",
+				"077FE0652F868918BB5E6465",
+				"6C7646D24DB2EE3399996F4A",
+				"0FD402E5B3ED7BF134407179",
+				"D210AADFC352C9525B1EE93C",
+				"A96B360062DB18AE03CAF015",
+				"04894189C708A4878A74ACA4",
+				"B9557EBC9DBB4B031A2B9114",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"6DBDA61EF72D0BAE630B3FCE" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"8DB72D96DE01C8426878083E" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "89BB8EC2EDBCC60AAF8C3F2F";
+		};
+		"BDB5BEA0FE02C8EECB3AA522" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "FFAE075E4C7F517FFCB58CF2";
+		};
+		"2AA87244C498254768AADEB1" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"8DB72D96DE01C8426878083E",
+				"BDB5BEA0FE02C8EECB3AA522",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"F3C7C9464D3C1468226816E8" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"PRODUCT_NAME" = "Places";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.surfahub.places";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Places";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"SKIP_INSTALL" = "NO";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+				"ENABLE_TESTABILITY" = "YES";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+			};
+		};
+		"B61A2412DA1FC4CF2804286F" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"PRODUCT_NAME" = "Places";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.surfahub.places";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Places";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"SKIP_INSTALL" = "NO";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+		};
+		"847ED601EDFA99DD3DD006F5" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"F3C7C9464D3C1468226816E8",
+				"B61A2412DA1FC4CF2804286F",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"7DAC1AFD550E367B73538BBD" = {
+			"isa" = "PBXNativeTarget";
+			"name" = "Places";
+			"productName" = "Places";
+			"productReference" = "61716176D8297F884A169475";
+			"productType" = "com.apple.product-type.application";
+			"buildConfigurationList" = "847ED601EDFA99DD3DD006F5";
+			"buildPhases" = (
+				"0104DCA3CE41604D03250697",
+				"6DBDA61EF72D0BAE630B3FCE",
+				"2AA87244C498254768AADEB1",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+			);
+		};
+		"9BFABFF4E4B6C650D03173B5" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"path" = "PlacesTests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+			"includeInIndex" = 0;
+		};
+		"B4EEDB5AB47067CD365EB900" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "27B81C4D22DA516CD82A46E4";
+		};
+		"9DC02977B9F4DB9F763EFEF0" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "874959C26D93E98444B55458";
+		};
+		"71F45E8E9973B0F08CDFDEDB" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"B4EEDB5AB47067CD365EB900",
+				"9DC02977B9F4DB9F763EFEF0",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"052BC216DB839DD247D7173C" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"B19A537D808E0183B5F4C2A4" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"8E6950C629BDEF97228302E0" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "244210E48437B6556980A702";
+			"proxyType" = 1;
+			"remoteGlobalIDString" = "7DAC1AFD550E367B73538BBD";
+			"remoteInfo" = "Places";
+		};
+		"83E2B5374BC86C0EAF782745" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "7DAC1AFD550E367B73538BBD";
+			"targetProxy" = "8E6950C629BDEF97228302E0";
+		};
+		"66AAF812BA0D77C7183FFB0D" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"PRODUCT_NAME" = "PlacesTests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.surfahub.places.tests";
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/Places.app/Places";
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"SKIP_INSTALL" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+				"ENABLE_TESTABILITY" = "YES";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+			};
+		};
+		"979E1F4CA4D3FD186707DC07" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"PRODUCT_NAME" = "PlacesTests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.surfahub.places.tests";
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/Places.app/Places";
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"SKIP_INSTALL" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+		};
+		"116F5FA1682563BAC20177EC" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"66AAF812BA0D77C7183FFB0D",
+				"979E1F4CA4D3FD186707DC07",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"49347B3249D9C13E642FA74B" = {
+			"isa" = "PBXNativeTarget";
+			"name" = "PlacesTests";
+			"productName" = "PlacesTests";
+			"productReference" = "9BFABFF4E4B6C650D03173B5";
+			"productType" = "com.apple.product-type.bundle.unit-test";
+			"buildConfigurationList" = "116F5FA1682563BAC20177EC";
+			"buildPhases" = (
+				"71F45E8E9973B0F08CDFDEDB",
+				"052BC216DB839DD247D7173C",
+				"B19A537D808E0183B5F4C2A4",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				"83E2B5374BC86C0EAF782745",
+			);
+		};
+		"0EC82E6E721F1034E370E2B7" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"path" = "PlacesUITests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+			"includeInIndex" = 0;
+		};
+		"9611CFA9BA8B74E6B9EF90F6" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "7C96FF9E33A5176F3D14ECEB";
+		};
+		"DD4398904C6586D0BA8DA51B" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"9611CFA9BA8B74E6B9EF90F6",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"A557BF1A7E4101619D943BE6" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"6854A1D61EE0C0D60053E717" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"F9EFCB83500DA5F9BF7F5CAC" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "244210E48437B6556980A702";
+			"proxyType" = 1;
+			"remoteGlobalIDString" = "7DAC1AFD550E367B73538BBD";
+			"remoteInfo" = "Places";
+		};
+		"55A829FE0568505D8851331D" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "7DAC1AFD550E367B73538BBD";
+			"targetProxy" = "F9EFCB83500DA5F9BF7F5CAC";
+		};
+		"C49796AE54556212460720FB" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"PRODUCT_NAME" = "PlacesUITests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.surfahub.places.uitests";
+				"TEST_TARGET_NAME" = "Places";
+				"SKIP_INSTALL" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+				"ENABLE_TESTABILITY" = "YES";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+			};
+		};
+		"9707098B88C8BAEBD8E2EEF3" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"PRODUCT_NAME" = "PlacesUITests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.surfahub.places.uitests";
+				"TEST_TARGET_NAME" = "Places";
+				"SKIP_INSTALL" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+		};
+		"9D7BB4DC6F68443BCA47C2E8" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"C49796AE54556212460720FB",
+				"9707098B88C8BAEBD8E2EEF3",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"61A92F66210D8167FB504D11" = {
+			"isa" = "PBXNativeTarget";
+			"name" = "PlacesUITests";
+			"productName" = "PlacesUITests";
+			"productReference" = "0EC82E6E721F1034E370E2B7";
+			"productType" = "com.apple.product-type.bundle.ui-testing";
+			"buildConfigurationList" = "9D7BB4DC6F68443BCA47C2E8";
+			"buildPhases" = (
+				"DD4398904C6586D0BA8DA51B",
+				"A557BF1A7E4101619D943BE6",
+				"6854A1D61EE0C0D60053E717",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				"55A829FE0568505D8851331D",
+			);
+		};
+		"0A3E27B8CA818264D75C8D81" = {
+			"isa" = "PBXGroup";
+			"name" = "Products";
+			"children" = (
+				"61716176D8297F884A169475",
+				"9BFABFF4E4B6C650D03173B5",
+				"0EC82E6E721F1034E370E2B7",
+			);
+			"sourceTree" = "<group>";
+		};
+		"A0282CDBEE91B0AC00351D03" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"CF9A25E60DC018EB5B378885",
+				"E30826A8F313CA1DCC9B09F0",
+				"2B4F6F510E89D9212857A279",
+				"6FDFF55823D79B77BDA70697",
+				"C45A8CCD1FD557FB858236A6",
+				"DC4F914254B8088668C64BC7",
+				"5AA15A6A25CAB82FBB222B6A",
+				"8DD35E8C3054040534E8CA15",
+				"E94C1B285F8F7BEB1114D36D",
+				"89BB8EC2EDBCC60AAF8C3F2F",
+				"FFAE075E4C7F517FFCB58CF2",
+				"27B81C4D22DA516CD82A46E4",
+				"874959C26D93E98444B55458",
+				"7C96FF9E33A5176F3D14ECEB",
+				"0A3E27B8CA818264D75C8D81",
+			);
+			"sourceTree" = "<group>";
+		};
+		"73EBF6644258C120893E685D" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG";
+				"ENABLE_TESTABILITY" = "YES";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+			};
+		};
+		"0B0C687DF8B6B8DC790B519C" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "6.0";
+				"SWIFT_STRICT_CONCURRENCY" = "complete";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+		};
+		"3272F1BBB690DF71C98A5F04" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"73EBF6644258C120893E685D",
+				"0B0C687DF8B6B8DC790B519C",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"244210E48437B6556980A702" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"LastSwiftUpdateCheck" = "2700";
+				"LastUpgradeCheck" = "2700";
+				"BuildIndependentTargetsInParallel" = "YES";
+				"TargetAttributes" = {
+					"7DAC1AFD550E367B73538BBD" = {
+						"CreatedOnToolsVersion" = "27.0";
+					};
+					"49347B3249D9C13E642FA74B" = {
+						"TestTargetID" = "7DAC1AFD550E367B73538BBD";
+					};
+					"61A92F66210D8167FB504D11" = {
+						"TestTargetID" = "7DAC1AFD550E367B73538BBD";
+					};
+				};
+			};
+			"buildConfigurationList" = "3272F1BBB690DF71C98A5F04";
+			"compatibilityVersion" = "Xcode 14.0";
+			"developmentRegion" = "en";
+			"hasScannedForEncodings" = 0;
+			"knownRegions" = (
+				"en",
+				"Base",
+			);
+			"mainGroup" = "A0282CDBEE91B0AC00351D03";
+			"productRefGroup" = "0A3E27B8CA818264D75C8D81";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = (
+				"7DAC1AFD550E367B73538BBD",
+				"49347B3249D9C13E642FA74B",
+				"61A92F66210D8167FB504D11",
+			);
+		};
+	};
+	"rootObject" = "244210E48437B6556980A702";
+}
