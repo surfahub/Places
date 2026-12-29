@@ -17,7 +17,10 @@ struct PlaceDetail: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 HStack {
-                    Label("FIELD NOTE", systemImage: "mappin.and.ellipse").font(.system(.caption, design: .monospaced, weight: .semibold)).tracking(1.2).foregroundStyle(theme.accent)
+                    HStack(spacing: 8) {
+                        Image(systemName: "mappin.and.ellipse").font(.system(size: 15, weight: .bold)).foregroundStyle(theme.hero).frame(width: 30, height: 30).background(theme.lime, in: RoundedRectangle(cornerRadius: 6)).accessibilityHidden(true)
+                        Text("FIELD NOTE").font(.system(.caption, design: .monospaced, weight: .bold)).tracking(1.1).foregroundStyle(theme.accent)
+                    }
                     Spacer()
                     Button { dismiss() } label: { Image(systemName: "xmark.circle.fill").font(.title2).foregroundStyle(theme.muted).frame(width: 44, height: 44) }
                         .buttonStyle(.plain).accessibilityLabel("Close details").accessibilityIdentifier("closeDetail")
@@ -27,7 +30,7 @@ struct PlaceDetail: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Label(place.category.rawValue.uppercased(), systemImage: place.category.symbol)
                         .font(.system(.caption, design: .monospaced, weight: .semibold)).foregroundStyle(theme.category(place.category))
-                    Text(place.name).font(.system(.largeTitle, design: .serif, weight: .bold))
+                    Text(place.name).font(.system(.largeTitle, design: .default, weight: .black)).tracking(-0.8)
                         .accessibilityAddTraits(.isHeader).accessibilityIdentifier("detailTitle")
                     Label(place.area, systemImage: "location").font(.subheadline).foregroundStyle(theme.muted)
                     Text(place.note).font(.body).padding(.top, 4)
@@ -40,7 +43,7 @@ struct PlaceDetail: View {
                         Text(place.isDemo ? "Approximate public landmark · Demo" : "Search result · Apple Maps").font(.caption).foregroundStyle(theme.muted)
                     }
                     Spacer()
-                }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(theme.paper, in: RoundedRectangle(cornerRadius: 16))
+                }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(theme.paper, in: RoundedRectangle(cornerRadius: 10)).overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(theme.stroke.opacity(0.65), lineWidth: 1).allowsHitTesting(false) }
                 if canSave {
                     Button(action: toggle) {
                         Label(isSaved ? "Remove from saved" : "Save this place", systemImage: isSaved ? "bookmark.fill" : "bookmark")
@@ -51,7 +54,7 @@ struct PlaceDetail: View {
                 } else {
                     Label("Read-only live result. Only independently curated demo landmarks can be saved for offline use.", systemImage: "lock.fill")
                         .font(.subheadline).foregroundStyle(theme.muted).padding(16).frame(maxWidth: .infinity, alignment: .leading)
-                        .background(theme.paper, in: RoundedRectangle(cornerRadius: 16))
+                        .background(theme.paper, in: RoundedRectangle(cornerRadius: 10)).overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(theme.stroke.opacity(0.65), lineWidth: 1).allowsHitTesting(false) }
                 }
             }.frame(maxWidth: 680).padding(20).frame(maxWidth: .infinity)
         }.background(theme.canvas.ignoresSafeArea()).foregroundStyle(theme.ink)

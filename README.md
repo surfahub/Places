@@ -12,7 +12,7 @@ Built around SwiftUI, Swift 6 concurrency, MapKit and SwiftData. Explore a curat
   <img src="Documentation/Screenshots/saved.png" width="225" alt="Saved Places local library and independent Field Guide">
 </p>
 
-Actual iPhone simulator captures from the UI test suite, using the original **Guide** view. The Guide plots approximate public sample coordinates; it is not a street map and contains no Apple map imagery. See the [recoverable error state](Documentation/Screenshots/retry.png) and [iPad two-column layout](Documentation/Screenshots/ipad.png).
+Actual iPhone simulator captures from the UI test suite, showing the cobalt-and-ice-blue visual refresh and original **Guide** view. The Guide plots approximate public sample coordinates; it is not a street map and contains no Apple map imagery. See the [recoverable error state](Documentation/Screenshots/retry.png) and [iPad two-column layout](Documentation/Screenshots/ipad.png).
 
 ## Try it
 

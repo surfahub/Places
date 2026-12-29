@@ -5,18 +5,24 @@ import MapKit
 struct PlacesTheme {
     let dark: Bool
     init(_ scheme: ColorScheme) { dark = scheme == .dark }
-    var canvas: Color { dark ? .init(red: 0.08, green: 0.12, blue: 0.13) : .init(red: 0.97, green: 0.95, blue: 0.91) }
-    var paper: Color { dark ? .init(red: 0.14, green: 0.19, blue: 0.20) : .white }
-    var ink: Color { dark ? .init(red: 0.93, green: 0.95, blue: 0.93) : .init(red: 0.12, green: 0.22, blue: 0.23) }
-    var muted: Color { dark ? .init(red: 0.69, green: 0.75, blue: 0.73) : .init(red: 0.35, green: 0.41, blue: 0.40) }
-    var accent: Color { dark ? .init(red: 0.96, green: 0.63, blue: 0.45) : .init(red: 0.70, green: 0.25, blue: 0.12) }
-    var button: Color { .init(red: 0.64, green: 0.25, blue: 0.13) }
-    var sea: Color { dark ? .init(red: 0.40, green: 0.72, blue: 0.66) : .init(red: 0.16, green: 0.39, blue: 0.35) }
+    var canvas: Color { dark ? .init(red: 0.035, green: 0.065, blue: 0.13) : .init(red: 0.90, green: 0.95, blue: 1.00) }
+    var paper: Color { dark ? .init(red: 0.08, green: 0.13, blue: 0.23) : .white }
+    var ink: Color { dark ? .init(red: 0.93, green: 0.96, blue: 1.00) : .init(red: 0.055, green: 0.105, blue: 0.22) }
+    var muted: Color { dark ? .init(red: 0.68, green: 0.76, blue: 0.90) : .init(red: 0.30, green: 0.39, blue: 0.54) }
+    var accent: Color { dark ? .init(red: 0.48, green: 0.65, blue: 1.00) : .init(red: 0.10, green: 0.29, blue: 0.82) }
+    var hero: Color { .init(red: 0.075, green: 0.24, blue: 0.78) }
+    var button: Color { .init(red: 0.085, green: 0.27, blue: 0.80) }
+    var lime: Color { .init(red: 0.76, green: 0.96, blue: 0.28) }
+    var sea: Color { dark ? .init(red: 0.49, green: 0.67, blue: 1.00) : .init(red: 0.12, green: 0.34, blue: 0.80) }
+    var grid: Color { dark ? .init(red: 0.09, green: 0.17, blue: 0.31) : .init(red: 0.87, green: 0.93, blue: 1.00) }
+    var stroke: Color { dark ? .init(red: 0.25, green: 0.34, blue: 0.55) : .init(red: 0.75, green: 0.83, blue: 0.95) }
     func category(_ category: Place.Category) -> Color {
+        // Distinct, dark-enough solid marker colors accommodate white glyphs.
         switch category {
-        case .park: sea
-        case .culture: dark ? .init(red: 0.72, green: 0.66, blue: 0.94) : .init(red: 0.40, green: 0.31, blue: 0.62)
-        default: accent
+        case .park: .init(red: 0.06, green: 0.37, blue: 0.52)
+        case .culture: .init(red: 0.34, green: 0.25, blue: 0.67)
+        case .food: .init(red: 0.25, green: 0.37, blue: 0.70)
+        default: button
         }
     }
 }
@@ -51,7 +57,7 @@ struct ExploreScreen: View {
     var theme: PlacesTheme { PlacesTheme(scheme) }
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 14) {
                 header
                 searchControls
                 if widthClass == .regular {
@@ -60,7 +66,7 @@ struct ExploreScreen: View {
                         VStack(alignment: .leading, spacing: 16) { content }.frame(maxWidth: 400)
                     }
                 } else {
-                    PlaceDisplayPanel(places: search.places, display: search.mode == .live ? .appleMap : display, selected: { detail = $0 }).frame(height: 255)
+                    PlaceDisplayPanel(places: search.places, display: search.mode == .live ? .appleMap : display, selected: { detail = $0 }).frame(height: 238)
                     content
                 }
             }.frame(maxWidth: 940).padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 26)
@@ -75,17 +81,20 @@ struct ExploreScreen: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 9) {
-                Image(systemName: "location.north.circle.fill").font(.title2).foregroundStyle(theme.accent).accessibilityHidden(true)
-                Text("PLACES / FIELD NOTES").font(.system(.caption, design: .monospaced, weight: .semibold)).tracking(1.2).foregroundStyle(theme.muted)
+                Image(systemName: "location.north.fill").font(.system(size: 15, weight: .black))
+                    .foregroundStyle(theme.hero).frame(width: 30, height: 30)
+                    .background(theme.lime, in: RoundedRectangle(cornerRadius: 6)).accessibilityHidden(true)
+                Text("PLACES / FIELD NOTES").font(.system(.caption, design: .monospaced, weight: .semibold)).tracking(1.0).foregroundStyle(.white)
                 Spacer()
-                Button(action: showSaved) { Image(systemName: "bookmark.circle").font(.title2).foregroundStyle(theme.muted).frame(width: 44, height: 44) }
+                Button(action: showSaved) { Image(systemName: "bookmark").font(.system(size: 20, weight: .semibold)).foregroundStyle(.white).frame(width: 44, height: 44) }
                     .buttonStyle(.plain).accessibilityLabel("Open saved places")
             }
             Text("Somewhere new.")
-                .font(.system(.largeTitle, design: .serif, weight: .bold)).accessibilityAddTraits(.isHeader)
+                .font(.system(.largeTitle, design: .default, weight: .black)).tracking(-1.2).foregroundStyle(.white).accessibilityAddTraits(.isHeader)
             Text("Find a place. Keep a little piece of the map.")
-                .font(.subheadline).foregroundStyle(theme.muted)
-        }
+                .font(.subheadline).foregroundStyle(.white.opacity(0.92))
+        }.padding(14).frame(maxWidth: .infinity, alignment: .leading)
+            .background(theme.hero, in: RoundedRectangle(cornerRadius: 12))
     }
     private var searchControls: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -106,7 +115,7 @@ struct ExploreScreen: View {
                 }
                 Button(action: submit) { Text("Find").font(.subheadline.weight(.semibold)).padding(.horizontal, 14).frame(minHeight: 42) }
                     .buttonStyle(AtlasButton(tint: theme.button)).accessibilityIdentifier("findPlaces")
-            }.padding(7).padding(.leading, 7).background(theme.paper, in: RoundedRectangle(cornerRadius: 15))
+            }.padding(7).padding(.leading, 7).background(theme.paper, in: RoundedRectangle(cornerRadius: 10)).overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(theme.stroke.opacity(0.65), lineWidth: 1).allowsHitTesting(false) }
             Label(search.mode == .demo ? "Austin field notes · local sample results" : "Apple Maps · live results are read-only", systemImage: search.mode == .demo ? "sparkles" : "globe.americas.fill")
                 .font(.caption).foregroundStyle(theme.muted)
         }
@@ -119,19 +128,19 @@ struct ExploreScreen: View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(spacing: 12) { ProgressView().tint(theme.accent); Text("Finding \(query)…").font(.headline); Spacer() }
                 Button("Cancel search", action: search.cancel).font(.subheadline.weight(.semibold)).accessibilityIdentifier("cancelSearch")
-            }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(theme.paper, in: RoundedRectangle(cornerRadius: 16))
+            }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(theme.paper, in: RoundedRectangle(cornerRadius: 10)).overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(theme.stroke.opacity(0.65), lineWidth: 1).allowsHitTesting(false) }
         case .failed(_, let problem):
             VStack(alignment: .leading, spacing: 10) {
                 Label("Search unavailable", systemImage: "exclamationmark.circle").font(.headline)
                 Text(problem).font(.subheadline).foregroundStyle(theme.muted).accessibilityIdentifier("searchError")
                 Button { search.retry() } label: { Label("Retry search", systemImage: "arrow.clockwise").font(.subheadline.weight(.semibold)).padding(10) }
                     .buttonStyle(AtlasButton(tint: theme.button)).accessibilityIdentifier("retrySearch")
-            }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(theme.paper, in: RoundedRectangle(cornerRadius: 16))
+            }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(theme.paper, in: RoundedRectangle(cornerRadius: 10)).overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(theme.stroke.opacity(0.65), lineWidth: 1).allowsHitTesting(false) }
         case .results(let query, let places):
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(search.mode == .demo && query == "Austin" ? "Austin, curated" : "Results for \(query)")
-                        .font(.system(.title2, design: .serif, weight: .bold)).accessibilityAddTraits(.isHeader)
+                        .font(.system(.title2, design: .default, weight: .heavy)).tracking(-0.5).accessibilityAddTraits(.isHeader)
                     Text("\(places.count) \(places.count == 1 ? "place" : "places") · tap to explore").font(.caption).foregroundStyle(theme.muted).accessibilityIdentifier("resultCount")
                 }
                 Spacer()
@@ -152,7 +161,7 @@ struct ExploreScreen: View {
         VStack(alignment: .leading, spacing: 7) {
             Label(title, systemImage: symbol).font(.headline)
             Text(description).font(.subheadline).foregroundStyle(theme.muted)
-        }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(theme.paper, in: RoundedRectangle(cornerRadius: 16))
+        }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(theme.paper, in: RoundedRectangle(cornerRadius: 10)).overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(theme.stroke.opacity(0.65), lineWidth: 1).allowsHitTesting(false) }
     }
     private func submit() { searchFocused = false; search.submit(query) }
     private func toggle(_ place: Place) {
@@ -179,7 +188,7 @@ struct MapPanel: View {
         }
         .mapStyle(.standard(elevation: .flat, emphasis: .muted))
         .mapControls { MapCompass(); MapScaleView() }
-        .clipShape(RoundedRectangle(cornerRadius: 19))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
         .onAppear { framePlaces() }
         .onChange(of: places) { _, _ in framePlaces() }
         .onChange(of: selection) { _, id in
@@ -208,9 +217,9 @@ struct PlaceRow: View {
                 HStack(spacing: 12) {
                     Image(systemName: place.category.symbol).font(.system(size: 20, weight: .semibold))
                         .foregroundStyle(theme.category(place.category)).frame(width: 48, height: 48)
-                        .background(theme.category(place.category).opacity(0.10), in: RoundedRectangle(cornerRadius: 13)).accessibilityHidden(true)
+                        .background(theme.category(place.category).opacity(0.12), in: RoundedRectangle(cornerRadius: 7)).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(place.name).font(.subheadline.weight(.semibold)).foregroundStyle(theme.ink)
+                        Text(place.name).font(.subheadline.weight(.bold)).foregroundStyle(theme.ink)
                         Text("\(place.category.rawValue) · \(place.area)").font(.caption).foregroundStyle(theme.muted)
                     }
                     Spacer(minLength: 0)
@@ -225,13 +234,13 @@ struct PlaceRow: View {
             } else {
                 Image(systemName: "chevron.right").foregroundStyle(theme.muted).padding(12).accessibilityHidden(true)
             }
-        }.padding(10).background(theme.paper, in: RoundedRectangle(cornerRadius: 15))
+        }.padding(10).background(theme.paper, in: RoundedRectangle(cornerRadius: 10)).overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(theme.stroke.opacity(0.65), lineWidth: 1).allowsHitTesting(false) }
     }
 }
 
 struct AtlasButton: ButtonStyle {
     let tint: Color
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label.foregroundStyle(.white).background(tint.opacity(configuration.isPressed ? 0.72 : 1), in: RoundedRectangle(cornerRadius: 11))
+        configuration.label.foregroundStyle(.white).background(tint.opacity(configuration.isPressed ? 0.72 : 1), in: RoundedRectangle(cornerRadius: 8))
     }
 }

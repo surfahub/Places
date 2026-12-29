@@ -1,6 +1,6 @@
 # Verification
 
-Executed December 29, 2026 with Xcode 27.0 and the iOS 27.0 SDK. Targets use Swift 6 and complete strict-concurrency checking, with iOS 17+ deployment. The final app/test products were compiled and then exercised through Xcode on the iOS 27.0 simulator.
+Executed December 29, 2026 with Xcode 27.0 and the iOS 27.0 SDK. Targets use Swift 6 and complete strict-concurrency checking, with iOS 17+ deployment. The final app/test products were compiled and then exercised through Xcode on the iOS 27.0 simulator. The cobalt/ice-blue visual refresh was separately rebuilt and rerun through the same full 13-test suite (zero failures) and unsigned Release archive; all five screenshots were recaptured directly from the refreshed app.
 
 ## Executed local results
 

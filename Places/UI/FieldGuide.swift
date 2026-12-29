@@ -46,7 +46,7 @@ private struct FieldGuide: View {
                 Spacer()
                 VStack(spacing: 1) {
                     Text("N").font(.system(.caption2, design: .monospaced, weight: .semibold))
-                    Image(systemName: "location.north.fill").font(.title3).foregroundStyle(theme.accent)
+                    Image(systemName: "location.north.fill").font(.system(size: 15, weight: .bold)).foregroundStyle(theme.hero).frame(width: 28, height: 28).background(theme.lime, in: RoundedRectangle(cornerRadius: 5))
                 }.accessibilityHidden(true)
             }.padding(.horizontal, 14).padding(.top, 13)
             GeometryReader { geometry in
@@ -60,10 +60,10 @@ private struct FieldGuide: View {
                         for y in stride(from: 0.0, through: size.height, by: 24) {
                             grid.move(to: .init(x: 0, y: y)); grid.addLine(to: .init(x: size.width, y: y))
                         }
-                        context.stroke(grid, with: .color(theme.sea.opacity(0.13)), lineWidth: 0.5)
+                        context.stroke(grid, with: .color(theme.sea.opacity(0.20)), lineWidth: 0.5)
                         var axis = Path(); axis.move(to: .init(x: size.width / 2, y: 0)); axis.addLine(to: .init(x: size.width / 2, y: size.height))
                         axis.move(to: .init(x: 0, y: size.height / 2)); axis.addLine(to: .init(x: size.width, y: size.height / 2))
-                        context.stroke(axis, with: .color(theme.sea.opacity(0.25)), style: StrokeStyle(lineWidth: 1, dash: [4, 5]))
+                        context.stroke(axis, with: .color(theme.sea.opacity(0.37)), style: StrokeStyle(lineWidth: 1, dash: [4, 5]))
                         for point in points where point.anchor != point.display {
                             var leader = Path(); leader.move(to: point.anchor); leader.addLine(to: point.display)
                             context.stroke(leader, with: .color(theme.sea.opacity(0.55)), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
@@ -82,26 +82,26 @@ private struct FieldGuide: View {
                                         .foregroundStyle(.white).frame(width: 32, height: 32)
                                         .background(theme.category(place.category), in: Circle())
                                         .overlay { Circle().strokeBorder(.white.opacity(0.85), lineWidth: 1.5) }
-                                    Text("\(point.number)").font(.system(size: 9, weight: .bold, design: .monospaced))
-                                        .foregroundStyle(theme.ink).frame(width: 15, height: 15)
-                                        .background(theme.paper, in: Circle()).offset(x: 5, y: -5)
+                                    Text("\(point.number)").font(.system(size: 9, weight: .black, design: .monospaced))
+                                        .foregroundStyle(theme.hero).frame(width: 15, height: 15)
+                                        .background(theme.lime, in: Circle()).foregroundStyle(theme.hero).offset(x: 5, y: -5)
                                 }.frame(width: 45, height: 45).contentShape(Circle())
                             }.buttonStyle(.plain).accessibilityLabel("\(point.number). Open \(place.name)")
                                 .accessibilityIdentifier("guide.\(place.id)")
                                 .position(point.display)
                         }
                     }
-                }.background(theme.sea.opacity(0.035)).clipShape(RoundedRectangle(cornerRadius: 12))
+                }.background(theme.grid).clipShape(RoundedRectangle(cornerRadius: 7))
             }.padding(.horizontal, 10)
             HStack(spacing: 5) {
                 Image(systemName: "sparkles").foregroundStyle(theme.accent).accessibilityHidden(true)
                 Text(places.count == 1 ? (places.first?.name ?? "Demo landmark") : "\(places.count) independent demo landmarks")
                     .font(.caption.weight(.medium)).foregroundStyle(theme.muted).lineLimit(1)
                 Spacer()
-                Text("LOCAL").font(.system(.caption2, design: .monospaced, weight: .semibold)).foregroundStyle(theme.sea)
+                Text("LOCAL").font(.system(.caption2, design: .monospaced, weight: .bold)).foregroundStyle(theme.hero).padding(.horizontal, 6).padding(.vertical, 4).background(theme.lime, in: RoundedRectangle(cornerRadius: 4))
             }.padding(.horizontal, 14).padding(.bottom, 12)
-        }.foregroundStyle(theme.ink).background(theme.paper, in: RoundedRectangle(cornerRadius: 19))
-            .overlay { RoundedRectangle(cornerRadius: 19).strokeBorder(theme.sea.opacity(0.15), lineWidth: 1) }
+        }.foregroundStyle(theme.ink).background(theme.paper, in: RoundedRectangle(cornerRadius: 10))
+            .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(theme.stroke, lineWidth: 1).allowsHitTesting(false) }
     }
     private struct GuidePoint: Identifiable {
         let place: Place
