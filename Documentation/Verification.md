@@ -38,3 +38,39 @@ Final captures: [Explore](Screenshots/explore.png), [Detail](Screenshots/detail.
 - `MKLocalSearch` adapter is compiled, but no external live search query was submitted during tests. Actual service responses and ranking remain separate integration checks. Live result values are transient; only the canonical independent sample fixtures can be saved. Native Apple Map display may use internet connectivity; offline map tiles are neither promised nor stored.
 - Native map marker selection is implemented, while UI tests verify the independent Guide marker, list alternative and native Map display switch. Dedicated native map gesture/marker interaction, physical hardware, iOS 17 runtime, iPad multitasking/landscape, dark-mode visuals, VoiceOver and Dynamic Type acceptance remain unverified.
 - No app location request, routing, opening-hours validation, CloudKit sync, live identifier persistence, account or external developer service. This standalone project is a portfolio exercise, not a navigation service.
+
+
+## Optional Demo search-as-you-type — December 30, 2026
+
+Baseline main: 179307de94d7. Final arm64 generic simulator build-for-testing
+succeeded for app, hosted XCTest target and UI-test target. The updated
+hosted suite ran on one iPhone 18 Pro iOS 27.0 simulator with low-priority
+two-job commands, UI tests explicitly excluded. Xcode result summary:
+**15 passed, 0 failed, 0 skipped within the selected hosted suite** (9 baseline + 6
+new); result `.build/Places-DemoDebounce-Tests.xcresult`.
+
+New tests use a continuation-controlled delay and indexed request actor;
+no wall-clock sleeps establish test outcomes.
+
+- Default off, opt-in Demo only; explicit Live submit goes directly to the
+  injected Live adapter and Live typing performs no work.
+- A canceled debounce waking late cannot start the service or clear B.
+- A → B → A concurrent generations: old A success while the final A is
+  working cannot overwrite it, and late B failure cannot replace final A.
+- Explicit submit and Retry bypass a replaced pending debounce.
+- Opt-out, mode switch and blank typing invalidate pending automatic work.
+- Cancel/opt-out invalidate in-flight automatic work without canceling an
+  explicit submit simply because the switch is turned off.
+
+Existing Save repository and data boundary tests passed unchanged. No
+UserDefaults or persistence change, no real external query, no MapKit-derived
+data persistence, no real Live traffic. No simulator UI interaction, updated
+screenshots, UI keyboard-dismissal verification or Release archive was run
+for this enhancement; the previous verified XCUITest suite and visual captures
+above are historical. The one simulator was shut down after hosted execution.
+
+```sh
+xcodebuild -project Places.xcodeproj -scheme Places   -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/Debug   -jobs 2 ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build-for-testing
+
+xcodebuild -project Places.xcodeproj -scheme Places   -destination 'platform=iOS Simulator,name=iPhone 18 Pro'   -derivedDataPath .build/Debug -parallel-testing-enabled NO -jobs 2   -only-testing:PlacesTests CODE_SIGNING_ALLOWED=NO test-without-building
+```

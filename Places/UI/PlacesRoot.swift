@@ -106,7 +106,10 @@ struct ExploreScreen: View {
             }
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass").foregroundStyle(theme.muted).accessibilityHidden(true)
-                TextField("Search places", text: $query, prompt: Text(search.mode == .demo ? "Parks, library, retry…" : "Place or city…").foregroundStyle(theme.muted))
+                TextField("Search places", text: Binding(get: { query }, set: { value in
+                    query = value
+                    search.queryChanged(value)
+                }), prompt: Text(search.mode == .demo ? "Parks, library, retry…" : "Place or city…").foregroundStyle(theme.muted))
                     .focused($searchFocused).submitLabel(.search).autocorrectionDisabled()
                     .onSubmit(submit).accessibilityIdentifier("searchQuery")
                 if !query.isEmpty {
@@ -116,6 +119,15 @@ struct ExploreScreen: View {
                 Button(action: submit) { Text("Find").font(.subheadline.weight(.semibold)).padding(.horizontal, 14).frame(minHeight: 42) }
                     .buttonStyle(AtlasButton(tint: theme.button)).accessibilityIdentifier("findPlaces")
             }.padding(7).padding(.leading, 7).background(theme.paper, in: RoundedRectangle(cornerRadius: 10)).overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(theme.stroke.opacity(0.65), lineWidth: 1).allowsHitTesting(false) }
+            if search.mode == .demo {
+                Toggle("Search as you type (Demo only)", isOn: Binding(
+                    get: { search.automaticDemoSearch },
+                    set: { search.setAutomaticDemoSearch($0, currentQuery: query) }
+                ))
+                .font(.caption.weight(.medium))
+                .tint(theme.button)
+                .accessibilityIdentifier("automaticDemoSearch")
+            }
             Label(search.mode == .demo ? "Austin field notes · local sample results" : "Apple Maps · live results are read-only", systemImage: search.mode == .demo ? "sparkles" : "globe.americas.fill")
                 .font(.caption).foregroundStyle(theme.muted)
         }
@@ -124,9 +136,9 @@ struct ExploreScreen: View {
         switch search.phase {
         case .idle:
             message("Start exploring", description: "Enter a place or city to see results.", symbol: "map")
-        case .working(_, let query):
+        case .debouncing(_, let query), .working(_, let query):
             VStack(alignment: .leading, spacing: 12) {
-                HStack(spacing: 12) { ProgressView().tint(theme.accent); Text("Finding \(query)…").font(.headline); Spacer() }
+                HStack(spacing: 12) { ProgressView().tint(theme.accent); Text(search.phase.isDebouncing ? "Waiting for typing to pause…" : "Finding \(query)…").font(.headline); Spacer() }
                 Button("Cancel search", action: search.cancel).font(.subheadline.weight(.semibold)).accessibilityIdentifier("cancelSearch")
             }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(theme.paper, in: RoundedRectangle(cornerRadius: 10)).overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(theme.stroke.opacity(0.65), lineWidth: 1).allowsHitTesting(false) }
         case .failed(_, let problem):

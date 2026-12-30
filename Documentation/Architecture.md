@@ -24,7 +24,21 @@ sequenceDiagram
     Note over Store: A no longer owns state; ignore
 ```
 
-`SearchPhase` models idle, working(request ID, query), results(query, places), and failed(query, message). The displayed map/list/status derives from that state. Explicit submit permits replacement while a search is in flight. Blank submit resets to curated results in Demo or idle in Live. Mode switch or Cancel invalidates the old ID before cancellation. The commit guard prevents a late success or error from replacing the current search or clearing a newer task. Main-actor isolation serializes publication but does not guarantee response ordering across an `await`.
+`SearchPhase` models idle, debouncing(request ID, query), working(request ID, query), results(query, places), and failed(query, message). The displayed map/list/status derives from that state. Explicit submit permits replacement while a search is in flight and bypasses the debounce. Blank submit resets to curated results in Demo or idle in Live. Mode switch or Cancel invalidates the old ID before cancellation. The commit guard prevents a late success or error from replacing the current search or clearing a newer task. Main-actor isolation serializes publication but does not guarantee response ordering across an `await`.
+
+An optional session-local Demo typing mode owns a single task for the 350 ms
+delay and service call. Typing uses the TextField binding setter so changing
+text from mode selection or explicit Clear does not schedule an extra search.
+Each edit creates a fresh UUID even when text returns to an earlier value
+(A → B → A). A canceled sleeper must pass both the cancellation check and
+the current-generation guard before calling the service. A late service
+completion may commit only for its current UUID. Disabling auto-search or
+switching mode revokes automatic work; a manual submit or Retry replaces
+the debounce immediately. Live typing never enters this path, even if Demo
+opt-in remains selected during the session. The toggle stores no preference
+or query in UserDefaults. The existing projected focus binding and Search
+submit label remain the explicit keyboard interaction; only explicit submit
+dismisses focus.
 
 MapKit's search is cancelled through a task cancellation handler and per-flight main-actor owner; cancellation checks occur before and after the service request. A continuation-controlled test actor deliberately ignores cancellation. Tests await each request registration and the actual task after explicit completion. No race reproduction relies on wall-clock sleeps.
 
